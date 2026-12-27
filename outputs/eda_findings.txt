@@ -1,0 +1,81 @@
+============================================================
+  CodeAlpha Data Analytics - EDA Findings (Books to Scrape) 
+============================================================
+
+1. DATASET OVERVIEW & DATA CLEANING
+-----------------------------------
+Raw rows x columns        : 1000 x 6
+Columns in raw file       : title, price, rating, availability, url, page
+Exact duplicate rows      : 0
+Duplicate URLs            : 0
+Duplicates removed (URL)  : 0
+Rows dropped (missing req): 0
+Clean rows x columns      : 1000 x 10
+Missing values (clean)    : 0
+
+Missing values BEFORE cleaning:
+  - title: 0
+  - price: 0
+  - rating: 0
+  - availability: 0
+  - url: 0
+  - page: 0
+
+2. PRICE DISTRIBUTION (GBP)
+---------------------------
+Mean price      : £35.07
+Median price    : £35.98
+Std. deviation  : £14.45
+Minimum price   : £10.00
+25th pct (Q1)   : £22.11
+75th pct (Q3)   : £47.46
+IQR (Q3 - Q1)   : £25.35
+Maximum price   : £59.99
+Skewness        : -0.0375
+
+Cheapest book       : An Abundance of Katherines (£10.00, 5★)
+Most expensive book : The Perfect Play (Play by Play #1) (£59.99, 3★)
+
+Price Range Breakdown:
+  - £0–£20  :  196 books (19.60%)
+  - £20–£30 :  206 books (20.60%)
+  - £30–£40 :  195 books (19.50%)
+  - £40–£50 :  205 books (20.50%)
+  - £50+    :  198 books (19.80%)
+
+3. STAR RATING DISTRIBUTION
+---------------------------
+  - 1 star(s):  226 books (22.60%)
+  - 2 star(s):  196 books (19.60%)
+  - 3 star(s):  203 books (20.30%)
+  - 4 star(s):  179 books (17.90%)
+  - 5 star(s):  196 books (19.60%)
+Most common rating  : 1 star(s) (226 books)
+Least common rating : 4 star(s) (179 books)
+
+4. AVAILABILITY BREAKDOWN
+-------------------------
+  - In stock: 1000 books (100.00%)
+
+5. PRICE VS. STAR RATING RELATIONSHIP
+-------------------------------------
+Average / Median Price by Star Rating:
+            count   mean  median    std    min    max
+rating_num                                           
+1             226  34.56   34.77  13.95  10.40  59.64
+2             196  34.81   36.22  13.61  10.02  59.95
+3             203  34.69   33.78  14.70  10.16  59.99
+4             179  36.09   37.80  15.08  10.01  59.45
+5             196  35.37   36.90  15.05  10.00  59.92
+
+Highest avg price tier : 4 star(s) (£36.09)
+Lowest avg price tier  : 1 star(s) (£34.56)
+Pearson correlation    : 0.0282 (negligible (virtually no) linear/monotonic relationship)
+Spearman correlation   : 0.0292 (negligible (virtually no) linear/monotonic relationship)
+
+6. KEY TAKEAWAYS & LIMITATIONS
+------------------------------
+- Books to Scrape is a synthetic sandbox site designed for learning web scraping,
+  so prices and ratings should be treated as practice data rather than real retail trends.
+- All prices are listed in British Pounds (GBP) without tax or discount adjustments.
+- Book categories, descriptions, and customer review counts were not collected in this pass.
